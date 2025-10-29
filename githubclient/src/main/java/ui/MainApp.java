@@ -18,7 +18,7 @@ import javafx.stage.Stage;
 public class MainApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        // Ajusta el nombre del archivo EXACTO: Main.fxml o primary.fxml
+        
         var url = getClass().getResource("/com/una/githubclient/primary.fxml");
         if (url == null) throw new IllegalStateException("FXML no encontrado en /com/una/githubclient/primary.fxml");
 

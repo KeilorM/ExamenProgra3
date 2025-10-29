@@ -2,8 +2,8 @@ package com.una.githubclient;
 
 import domain.Repo;
 import domain.User;
-import domain.LanguageStats;                          // <-- NUEVO
-import domain.LanguageStats.LanguageStat;            // <-- NUEVO
+import domain.LanguageStats;                          
+import domain.LanguageStats.LanguageStat;            
 import service.GitHubApi;
 import util.Formatter;
 
