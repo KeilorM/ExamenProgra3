@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.una.githubclient.PrimaryController">
+    <top>
+        <HBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <children>
+                <Label text="Usuario:"/>
+                <TextField fx:id="txtUsername" promptText="octocat"/>
+                <Button fx:id="btnBuscar" text="Buscar" onAction="#onBuscar"/>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <children>
+                <GridPane hgap="10" vgap="6">
+                    <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="15"/>
+                        <ColumnConstraints percentWidth="85"/>
+                    </columnConstraints>
+                    <children>
+                        <ImageView fx:id="imgAvatar" fitWidth="96" fitHeight="96" preserveRatio="true"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.rowSpan="3"/>
+
+                        <Label fx:id="lblNombre" text="Nombre: —" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label fx:id="lblBio" text="Bio: —" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label fx:id="lblFollow" text="Seguidores/Seguidos: —" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Label fx:id="lblLoc" text="Ubicación: —" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        <Label fx:id="lblBlog" text="Blog: —" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                        <Label fx:id="lblCreado" text="Creado: —" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                    </children>
+                </GridPane>
+
+                <Label text="Repos públicos"/>
+                <TableView fx:id="tblRepos" prefHeight="320">
+                    <columns>
+                        <TableColumn fx:id="colName" text="Nombre" prefWidth="220"/>
+                        <TableColumn fx:id="colDesc" text="Descripción" prefWidth="360"/>
+                        <TableColumn fx:id="colLang" text="Lenguaje" prefWidth="120"/>
+                        <TableColumn fx:id="colStars" text="★" prefWidth="60"/>
+                        <TableColumn fx:id="colForks" text="Forks" prefWidth="60"/>
+                        <TableColumn fx:id="colUpd" text="Actualizado" prefWidth="140"/>
+                    </columns>
+                </TableView>
+
+                <Label text="Resumen de lenguajes"/>
+                <PieChart fx:id="pieLanguages"/>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
