@@ -5,40 +5,39 @@ Notas sobre rate limit y uso opcional de GITHUB_TOKEN .
 
 Este proyecto es acerca de una api cliente de GitHub para consultar perfiles, repositorios y uso de rate limit. Incluye interfaz JavaFX y un modo CLI opcional para pruebas rápidas.
 Requisitos:
-Java 21 (LTS) recomendado
-Maven 3.9+
-(Opcional) GITHUB_TOKEN para aumentar el límite de peticiones
-Al ser un proyecto de escritorio para correr el archivo, simplemente descarga el documento de github, abrelo con netbeans y correlo, no debería de suponer muchos probloemas, solo contar con scene builder funcional.
+Java 21 (LTS) recomendado, Maven 3.9+.
+(Opcional) GITHUB_TOKEN para aumentar el límite de peticiones.
+Al ser un proyecto de escritorio para correr el archivo, simplemente descarga el documento de github, abrelo con netbeans y correlo, no debería de suponer muchos. probloemas, solo contar con scene builder funcional.
 
 NOTA: Este proyecto es de escritorio (JavaFX). Si quieres exponer endpoints HTTP para un “modo Web”, puedes añadir un módulo ligero (por ejemplo, SparkJava o Javalin) y publicar vistas; en este README ya están documentados los endpoints de GitHub que el cliente consume.
 
-Versión de Java y comando
-Java: 21 (LTS)
-Compilar: mvn clean package
-GUI: mvn javafx:run
-CLI: mvn -q exec:java -Dexec.mainClass=ui.MainApp -Dexec.args="usuario"
+Versión de Java y comando.
+Java: 21 (LTS).
+Compilar: mvn clean package.
+GUI: mvn javafx:run.
+CLI: mvn -q exec:java -Dexec.mainClass=ui.MainApp -Dexec.args="usuario".
 
 Descripción de endpoints usados:
 El cliente consume la API pública de GitHub:
-Perfil de usuario
-GET /users/{username}
+Perfil de usuario.
+GET /users/{username}.
 Datos usados: login, name, bio, location, blog, created_at, followers, following, avatar_url.
-Repositorios del usuario
-GET /users/{username}/repos?per_page=100&sort=updated
+Repositorios del usuario.
+GET /users/{username}/repos?per_page=100&sort=updated.
 Datos usados por la tabla: name, description, language, stargazers_count, updated_at.
-Lenguajes por repositorio (para porcentajes)
-GET /repos/{owner}/{repo}/languages
+Lenguajes por repositorio (para porcentajes).
+GET /repos/{owner}/{repo}/languages.
 Suma de bytes por lenguaje → porcentajes (módulo domain.LanguageStats).
-Rate limit actual
-GET /rate_limit
+Rate limit actual.
+GET /rate_limit.
 Se muestra en la UI y/o CLI (limit, remaining, reset).
 Base URL: https://api.github.com.
 Si prefieres usar main en com.una.githubclient.App, cambia el -Dexec.mainClass= al nombre real de tu clase con public static void main.
 
-NOTA: construcción / ejecución
+NOTA: construcción / ejecución.
 Si te aparece algo de JavaFX modules not found, asegúrate de usar Java 21 y que el pom.xml tenga el javafx-maven-plugin.
 Para Windows con GPU antigua, puedes forzar renderizado software:
-mvn javafx:run -Dprism.order=sw
+mvn javafx:run -Dprism.order=sw.
 
 
 Evita subir target/ y .class al repo. Usa .gitignore:
